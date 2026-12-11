@@ -1,0 +1,135 @@
+/* =========================================================
+   style.css – Hoja de estilos de Café Brote
+   ========================================================= */
+
+/* Variables de color y fuente: se cambian aquí y afectan a toda la web */
+:root {
+  --cafe: #4a2e1e;
+  --crema: #f5ecdc;
+  --verde: #5c8c50;
+  --tostado: #c48c5a;
+  --texto: #2b1d14;
+  --fuente-titulos: Georgia, "Times New Roman", serif;
+  --fuente-texto: "Segoe UI", Arial, sans-serif;
+}
+
+/* Reinicio básico: el ancho de las cajas incluye padding y borde */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Desplazamiento suave al pulsar los enlaces del menú */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fuente-texto);
+  color: var(--texto);
+  background-color: #fffaf3;
+  line-height: 1.6;
+}
+
+/* Las imágenes nunca se salen de su contenedor (importante en móvil) */
+img, video { max-width: 100%; display: block; }
+
+h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.2; }
+h2 { font-size: 2rem; margin-bottom: 1rem; color: var(--cafe); }
+h3 { font-size: 1.3rem; margin: 1.5rem 0 .5rem; }
+p  { margin-bottom: 1rem; }
+
+/* Contenedor centrado con ancho máximo */
+.contenedor { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+/* ---------- CABECERA ---------- */
+.cabecera {
+  background-color: var(--cafe);
+  position: sticky;   /* la cabecera se queda fija arriba al hacer scroll */
+  top: 0;
+  z-index: 10;
+}
+.cabecera__barra {
+  display: flex;                     /* coloca logo y menú en fila */
+  justify-content: space-between;
+  align-items: center;
+  padding: .6rem 0;
+}
+.marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.marca__logo { width: 56px; height: 56px; }
+.marca__nombre { color: var(--crema); font-family: var(--fuente-titulos); font-size: 1.5rem; font-weight: bold; }
+
+.menu ul { list-style: none; display: flex; gap: 1.2rem; }
+.menu a { color: var(--crema); text-decoration: none; font-weight: 600; }
+.menu a:hover { color: var(--tostado); }
+
+/* ---------- PORTADA ---------- */
+.portada { position: relative; }
+.portada__imagen { width: 100%; height: 520px; object-fit: cover; }
+.portada__texto {
+  position: absolute;      /* el texto se coloca encima de la imagen */
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8%;
+  max-width: 760px;
+  color: var(--crema);
+}
+.portada__texto h1 { font-size: 2.8rem; margin-bottom: 1rem; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.portada__texto p  { font-size: 1.2rem; }
+
+/* Botón de llamada a la acción */
+.boton {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--verde);
+  color: #fff;
+  padding: .9rem 1.8rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform .2s, background-color .2s;
+}
+.boton:hover { background-color: #477040; transform: translateY(-2px); }
+.boton--claro { background-color: var(--crema); color: var(--cafe); }
+.boton--claro:hover { background-color: #fff; }
+
+/* ---------- SECCIONES ---------- */
+.seccion { padding: 4rem 0; }
+.seccion--clara { background-color: var(--crema); }
+.seccion--oscura { background-color: var(--cafe); color: var(--crema); text-align: center; }
+.seccion--oscura h2 { color: var(--crema); }
+
+.ventajas { list-style: none; display: grid; gap: .6rem; margin-top: 1rem; font-size: 1.1rem; }
+
+/* Tarjetas de la carta en rejilla: se adaptan solas al ancho */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.tarjeta {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(74,46,30,.15);
+}
+.tarjeta img { width: 100%; height: 200px; object-fit: cover; }
+.tarjeta h3, .tarjeta p { padding: 0 1rem; }
+.precio { font-weight: bold; color: var(--verde); font-size: 1.2rem; }
+
+/* ---------- VÍDEO Y AUDIO ---------- */
+.video { width: 100%; border-radius: 12px; margin-bottom: 1rem; }
+.audio { width: 100%; max-width: 500px; }
+
+/* ---------- PIE DE PÁGINA ---------- */
+.pie { background-color: #2b1d14; color: #d9c9b0; text-align: center; padding: 2rem 0; font-size: .9rem; }
+.pie a { color: var(--tostado); }
+
+/* ---------- DISEÑO PARA MÓVIL (pantallas de 700px o menos) ---------- */
+@media (max-width: 700px) {
+  .cabecera__barra { flex-direction: column; gap: .4rem; }
+  .menu ul { gap: .8rem; flex-wrap: wrap; justify-content: center; font-size: .95rem; }
+  .cabecera { position: static; }
+  .portada__imagen { height: 420px; }
+  .portada__texto h1 { font-size: 1.8rem; }
+  .portada__texto p  { font-size: 1rem; }
+  h2 { font-size: 1.6rem; }
+  .seccion { padding: 2.5rem 0; }
+}

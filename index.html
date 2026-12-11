@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- Indica al navegador que es un documento HTML5 -->
+<html lang="es">
+<head>
+  <!-- Codificación de caracteres para que se vean bien tildes y la ñ -->
+  <meta charset="UTF-8">
+  <!-- Hace que la página se adapte al ancho de la pantalla del móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Descripción que muestran los buscadores -->
+  <meta name="description" content="Café Brote: cafetería de especialidad para estudiantes y jóvenes trabajadores. Café recién tostado, desayunos y un espacio tranquilo para estudiar.">
+  <title>Café Brote | Café de especialidad</title>
+  <!-- Enlace a la hoja de estilos externa -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Icono de la pestaña del navegador -->
+  <link rel="icon" href="img/logo.png" type="image/png">
+</head>
+<body>
+
+  <!-- ========== CABECERA: logotipo, nombre y menú ========== -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__barra">
+      <a href="#inicio" class="marca">
+        <img src="img/logo.png" alt="Logotipo de Café Brote: una taza de café de la que sale un pequeño brote verde" class="marca__logo">
+        <span class="marca__nombre">Café Brote</span>
+      </a>
+
+      <!-- Menú de navegación: cada enlace lleva a una sección de la página (id) -->
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#video">Vídeo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== PORTADA con imagen de cabecera y llamada a la acción ========== -->
+    <section id="inicio" class="portada">
+      <img src="img/cabecera.jpg" alt="Granos de café tostado sobre fondo marrón con una taza de Café Brote" class="portada__imagen">
+      <div class="portada__texto">
+        <h1>Café de especialidad, tostado cerca y servido con calma</h1>
+        <p>Tu sitio para desayunar, estudiar o charlar con buen café.</p>
+        <!-- Llamada a la acción (CTA): botón principal de la página -->
+        <a href="#contacto" class="boton">Reserva tu mesa</a>
+      </div>
+    </section>
+
+    <!-- ========== TEXTO DE PRESENTACIÓN ========== -->
+    <section id="nosotros" class="seccion contenedor">
+      <h2>¿Quiénes somos?</h2>
+      <p>
+        <strong>Café Brote</strong> es una cafetería pensada para <strong>estudiantes y jóvenes
+        trabajadores de 18 a 30 años</strong> que buscan un lugar tranquilo, con wifi y enchufes,
+        donde el café sea algo más que una bebida rápida.
+      </p>
+      <p>
+        Trabajamos con tostadores locales, preparamos la repostería cada mañana y ofrecemos
+        <em>descuentos con el carné de estudiante</em>. Como un brote, queremos crecer poco a poco
+        junto a nuestra comunidad.
+      </p>
+
+      <!-- Lista de ventajas -->
+      <ul class="ventajas">
+        <li>☕ Café recién tostado cada semana</li>
+        <li>📚 Zona de estudio con wifi gratis</li>
+        <li>🌱 Productos locales y vasos reutilizables</li>
+      </ul>
+    </section>
+
+    <!-- ========== CARTA: textos e imágenes ========== -->
+    <section id="carta" class="seccion seccion--clara">
+      <div class="contenedor">
+        <h2>Nuestra carta</h2>
+        <div class="tarjetas">
+          <article class="tarjeta">
+            <img src="img/espresso.jpg" alt="Ilustración de una taza de espresso con crema sobre un plato">
+            <h3>Espresso de la casa</h3>
+            <p>Mezcla de Colombia y Etiopía con notas de chocolate y frutos rojos.</p>
+            <p class="precio">1,60 €</p>
+          </article>
+          <article class="tarjeta">
+            <img src="img/tostada.jpg" alt="Ilustración de una tostada de pan de masa madre con aguacate">
+            <h3>Tostada de aguacate</h3>
+            <p>Pan de masa madre, aguacate, aceite de oliva y semillas.</p>
+            <p class="precio">3,90 €</p>
+          </article>
+          <article class="tarjeta">
+            <img src="img/bizcocho.jpg" alt="Ilustración de una porción de bizcocho casero con una fresa encima">
+            <h3>Bizcocho casero</h3>
+            <p>Horneado cada mañana. Pregunta por el sabor del día.</p>
+            <p class="precio">2,50 €</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VÍDEO PRINCIPAL Y SONIDO ========== -->
+    <section id="video" class="seccion contenedor">
+      <h2>Conócenos en 10 segundos</h2>
+      <!-- controls: muestra los botones de reproducción. Sin "autoplay" para no reproducir sonido automáticamente -->
+      <video controls preload="metadata" poster="img/poster.jpg" class="video">
+        <source src="video/presentacion.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo.
+      </video>
+
+      <h3>Nuestra sintonía</h3>
+      <p>Escucha la música que suena en Café Brote (pulsa play cuando quieras).</p>
+      <!-- Audio con controles y sin reproducción automática -->
+      <audio controls preload="none" class="audio">
+        <source src="audio/jingle.mp3" type="audio/mpeg">
+        Tu navegador no puede reproducir este audio.
+      </audio>
+    </section>
+
+    <!-- ========== CONTACTO / RESERVA ========== -->
+    <section id="contacto" class="seccion seccion--oscura">
+      <div class="contenedor">
+        <h2>Reserva tu mesa</h2>
+        <p>Escríbenos o pásate a vernos. ¡Te guardamos sitio!</p>
+        <p><strong>Horario:</strong> lunes a viernes de 8:00 a 20:00 · sábados de 9:00 a 14:00</p>
+        <p><strong>Dirección:</strong> Calle del Grano, 12 (dirección ficticia, proyecto académico)</p>
+        <a href="mailto:reservas@cafebrote.example" class="boton boton--claro">Enviar correo de reserva</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PIE DE PÁGINA ========== -->
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© 2026 Café Brote · Marca ficticia creada para la práctica de Marketing Digital.</p>
+      <p>Imágenes, vídeo y audio de creación propia. <a href="#inicio">Volver arriba ↑</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
